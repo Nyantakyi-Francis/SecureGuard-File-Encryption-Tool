@@ -1,0 +1,91 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SecureGuard.MainWindow"
+        Width="720"
+        Height="560"
+        MinWidth="620"
+        MinHeight="500"
+        Title="SecureGuard - File Encryption Tool">
+
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="*,Auto" Margin="18">
+    <TextBlock Grid.Row="0"
+               Grid.ColumnSpan="2"
+               Text="SecureGuard"
+               FontSize="22"
+               FontWeight="SemiBold" />
+
+    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Margin="0,10,0,6"
+               Text="File Path" />
+    <TextBox Grid.Row="2"
+             Grid.Column="0"
+             Text="{Binding FilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+             Watermark="C:\\path\\to\\file.txt or /home/user/file.txt" />
+    <Button x:Name="BrowseFileButton"
+            Grid.Row="2"
+            Grid.Column="1"
+            Margin="10,0,0,0"
+            Content="Browse..." />
+
+    <ComboBox Grid.Row="3"
+              Grid.ColumnSpan="2"
+              Margin="0,8,0,0"
+              ItemsSource="{Binding RecentFiles}"
+              SelectedItem="{Binding SelectedRecentFile, Mode=TwoWay}"
+              PlaceholderText="Recent files" />
+
+    <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Margin="0,14,0,6"
+               Text="Output Folder" />
+    <TextBox Grid.Row="5"
+             Grid.Column="0"
+             Text="{Binding OutputFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+             Watermark="Leave empty to save next to source file" />
+    <Button x:Name="ChooseFolderButton"
+            Grid.Row="5"
+            Grid.Column="1"
+            Margin="10,0,0,0"
+            Content="Choose..." />
+
+    <TextBlock Grid.Row="6" Grid.ColumnSpan="2" Margin="0,14,0,6"
+               Text="Secret Key" />
+    <TextBox Grid.Row="7"
+             Grid.ColumnSpan="2"
+             IsVisible="{Binding HideSecretKey}"
+             PasswordChar="*"
+             Text="{Binding SecretKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+             Watermark="Enter password (used to derive AES-256 key)" />
+    <TextBox Grid.Row="7"
+             Grid.ColumnSpan="2"
+             IsVisible="{Binding ShowSecretKey}"
+             Text="{Binding SecretKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+             Watermark="Enter password (used to derive AES-256 key)" />
+
+    <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Margin="0,8,0,0" Orientation="Horizontal" Spacing="16">
+      <CheckBox IsChecked="{Binding ShowSecretKey}" Content="Show password" />
+      <TextBlock VerticalAlignment="Center" Text="{Binding PasswordStrengthText}" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="9" Grid.ColumnSpan="2" Margin="0,10,0,0" Orientation="Horizontal" Spacing="16">
+      <CheckBox IsChecked="{Binding AllowOverwrite}" Content="Overwrite existing output" />
+      <CheckBox IsChecked="{Binding PreserveTimestamps}" Content="Preserve timestamps" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="10" Grid.ColumnSpan="2" Margin="0,14,0,0" Orientation="Horizontal" Spacing="10">
+      <Button Command="{Binding EncryptCommand}" Content="Encrypt" />
+      <Button Command="{Binding DecryptCommand}" Content="Decrypt" />
+      <TextBlock VerticalAlignment="Center" Text="{Binding BusyText}" />
+    </StackPanel>
+
+    <ProgressBar Grid.Row="11"
+                 Grid.ColumnSpan="2"
+                 Margin="0,12,0,0"
+                 Minimum="0"
+                 Maximum="100"
+                 Value="{Binding ProgressValue}" />
+
+    <Border Grid.Row="12" Grid.ColumnSpan="2" Margin="0,14,0,0"
+            BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+            Padding="10">
+      <TextBlock TextWrapping="Wrap" Text="{Binding StatusText}" />
+    </Border>
+  </Grid>
+</Window>
