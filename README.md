@@ -6,7 +6,7 @@ The application encrypts and decrypts files using AES-256. Users provide a file 
 
 I wrote this software to practice professional C# patterns such as abstraction, inheritance, structs, async streaming I/O, and event-driven UI state. The cryptographic logic is separated from the interface so future algorithms can be added without changing the app workflow.
 
-[Software Demo Video](youtube.com/watch?v=OmgsDvMmlig&feature=youtu.be)
+[Software Demo Video](https://www.youtube.com/watch?v=OmgsDvMmlig)
 
 # Features
 
